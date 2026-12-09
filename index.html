@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethan Gavriel Loja | BSIT Portfolio</title>
+  <meta name="description" content="Personal portfolio of Ethan Gavriel Loja, a BSIT student. ITE 1 Final Project." />
+  <meta name="theme-color" content="#0d0d0f" />
+
+  <!-- Tiny icon for the browser tab (so there is no missing-favicon error) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d0d0f'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23c9a961' font-family='serif'%3EE%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Playfair Display (headings) + Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS through the CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Our piano palette: black keys (ink), white keys (ivory) and soft gold.
+    // After this, we can write classes like bg-ink, text-gold, text-ivory.
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0d0d0f',
+            charcoal: '#17171a',
+            ivory: '#f6f1e6',
+            gold: '#c9a961',
+            bronze: '#7a5f22'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Our own small CSS (piano keys, smooth scroll, animations) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-ink font-sans text-ivory antialiased">
+
+  <!-- ======================= HEADER / NAVIGATION ======================= -->
+  <header class="sticky top-0 z-50 border-b border-gold/20 bg-ink/90 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6" aria-label="Main navigation">
+      <a href="#home" class="font-display text-xl font-semibold tracking-wide text-ivory">
+        Ethan<span class="text-gold"> Loja</span>
+      </a>
+
+      <!-- Desktop links (hidden on phones) -->
+      <ul class="hidden items-center gap-6 text-sm md:flex">
+        <li><a class="text-ivory/80 transition hover:text-gold" href="#home">Home</a></li>
+        <li><a class="text-ivory/80 transition hover:text-gold" href="#video">Video</a></li>
+        <li><a class="text-ivory/80 transition hover:text-gold" href="#about">About</a></li>
+        <li><a class="text-ivory/80 transition hover:text-gold" href="#skills">Skills</a></li>
+        <li><a class="text-ivory/80 transition hover:text-gold" href="#projects">Projects</a></li>
+        <li><a class="text-ivory/80 transition hover:text-gold" href="#contact">Contact</a></li>
+        <li><a class="rounded-full border border-gold/60 px-4 py-1.5 text-gold transition hover:bg-gold hover:text-ink" href="#exhibit">Exhibit Visit</a></li>
+      </ul>
+
+      <!-- Mobile menu (shown on phones). <details> opens and closes by itself. -->
+      <details id="menu" class="relative md:hidden">
+        <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-gold/40 text-gold" aria-label="Open menu">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </summary>
+        <ul id="mobile-menu" class="absolute right-0 mt-3 w-52 overflow-hidden rounded-xl border border-gold/30 bg-charcoal text-sm shadow-xl">
+          <li><a class="block px-4 py-3 hover:bg-gold/10" href="#home">Home</a></li>
+          <li><a class="block px-4 py-3 hover:bg-gold/10" href="#video">Video</a></li>
+          <li><a class="block px-4 py-3 hover:bg-gold/10" href="#about">About</a></li>
+          <li><a class="block px-4 py-3 hover:bg-gold/10" href="#skills">Skills</a></li>
+          <li><a class="block px-4 py-3 hover:bg-gold/10" href="#projects">Projects</a></li>
+          <li><a class="block px-4 py-3 hover:bg-gold/10" href="#contact">Contact</a></li>
+          <li><a class="block px-4 py-3 text-gold hover:bg-gold/10" href="#exhibit">Exhibit Visit</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ======================= 1. HERO ======================= -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="hero-glow absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
+
+        <!-- Profile picture (on phones it shows first, on desktop it is on the right) -->
+        <div class="fade-up order-first mx-auto w-56 sm:w-64 lg:order-last lg:w-80">
+          <div class="arch border border-gold/60 p-2">
+            <!-- To change this photo: replace images/profile.jpg with your own file (same name) -->
+            <img
+              src="images/profile.jpg"
+              alt="Portrait of Ethan Gavriel Loja wearing glasses, a white uniform and a red sash"
+              class="arch aspect-[4/5] w-full object-cover"
+              width="800" height="1000"
+            />
+          </div>
+        </div>
+
+        <div class="text-center lg:text-left">
+          <p class="fade-up text-xs font-semibold uppercase tracking-[0.25em] text-gold sm:text-sm">
+            BSIT Student &middot; ITE 1 Final Project
+          </p>
+          <h1 class="fade-up delay-1 mt-4 break-words font-display text-5xl font-extrabold leading-tight sm:text-6xl lg:text-7xl">
+            Ethan Gavriel <span class="text-gold">Loja</span>
+          </h1>
+          <p class="fade-up delay-2 mt-5 font-display text-2xl italic text-ivory/90 sm:text-3xl">
+            &ldquo;I&rsquo;m just happy to be here.&rdquo;
+          </p>
+          <p class="fade-up delay-3 mx-auto mt-5 max-w-md text-base leading-relaxed text-ivory/70 lg:mx-0">
+            I like games, a little bit of piano, and learning how to make things with code.
+          </p>
+
+          <div class="fade-up delay-4 mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <a href="#projects" class="rounded-full bg-gold px-7 py-3 text-center text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-ivory">
+              See my projects
+            </a>
+            <a href="#contact" class="rounded-full border border-gold/60 px-7 py-3 text-center text-sm font-semibold text-gold transition hover:-translate-y-0.5 hover:bg-gold/10">
+              Contact me
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Piano keys -->
+      <div class="piano-keys relative" role="presentation"></div>
+    </section>
+
+
+    <!-- ======================= 2. VIDEO INTRODUCTION ======================= -->
+    <section id="video" class="bg-charcoal py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Say hello</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Video Introduction</h2>
+        <p class="mt-3 max-w-xl text-ivory/70">A 30-second video where I introduce myself and show my project.</p>
+
+        <div class="mt-8 overflow-hidden rounded-2xl border border-gold/30 bg-black shadow-2xl">
+          <!--
+            HOW TO ADD YOUR VIDEO:
+            videos/intro.mp4 is a 29-second slideshow video (no voice).
+            To use your own video instead: save it as intro.mp4 and replace the file in the videos folder.
+            The poster image (images/video-poster.jpg) is the picture shown before you press play.
+          -->
+          <video class="aspect-video w-full" controls preload="metadata" poster="images/video-poster.jpg">
+            <source src="videos/intro.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================= 3. ABOUT ME ======================= -->
+    <section id="about" class="bg-ivory py-16 text-ink sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:gap-14">
+
+        <div class="lg:col-span-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">My story</p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">About Me</h2>
+
+          <div class="mt-6 space-y-4 text-base leading-relaxed text-ink/80 sm:text-lg">
+            <p>
+              Hi, I&rsquo;m Ethan. I&rsquo;m a second-year BSIT student.
+              I chose Information Technology because I&rsquo;ve always been interested in working with technology.
+            </p>
+            <!--
+              TODO (optional): add where you are from, for example:
+              <p>I'm from ____, ____.</p>
+              The ITE 1 guidelines ask for "where you're from", so it's a good idea to add it here.
+            -->
+            <p>
+              When I&rsquo;m not coding, I&rsquo;m usually playing Geometry Dash, watching YouTube, or playing a little bit of piano.
+              The SAO opening is one of my favorite piano songs, and YOASOBI and LiSA are my favorite YouTube channels.
+            </p>
+            <p>
+              I code in C#, Lua, Python and HTML. After seeing a game at the exhibit that you control with hand signs,
+              I want to make a game of my own one day.
+            </p>
+          </div>
+        </div>
+
+        <!-- "Currently into" card -->
+        <aside class="lg:col-span-2" aria-label="Currently into">
+          <div class="rounded-2xl bg-ink p-6 text-ivory shadow-xl sm:p-8">
+            <h3 class="font-display text-2xl font-semibold text-gold">Currently into&hellip;</h3>
+            <ul class="mt-5 divide-y divide-ivory/10">
+              <li class="flex items-center gap-4 py-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+                  <!-- game controller icon -->
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10v4M5 12h4M16 11h.01M18 13h.01"/></svg>
+                </span>
+                <div><p class="text-xs uppercase tracking-widest text-ivory/50">Game</p><p class="font-medium">Geometry Dash</p></div>
+              </li>
+              <li class="flex items-center gap-4 py-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+                  <!-- music note icon -->
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+                </span>
+                <div><p class="text-xs uppercase tracking-widest text-ivory/50">Piano song</p><p class="font-medium">SAO opening</p></div>
+              </li>
+              <li class="flex items-center gap-4 py-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+                  <!-- play icon -->
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+                </span>
+                <div><p class="text-xs uppercase tracking-widest text-ivory/50">YouTube channels</p><p class="font-medium">YOASOBI &amp; LiSA</p></div>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+    <!-- ======================= 4. SKILLS / TOOLS ======================= -->
+    <section id="skills" class="bg-ink py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">What I use</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Skills &amp; Tools</h2>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- Programming -->
+          <article class="rounded-2xl border border-ivory/10 bg-charcoal p-6 transition hover:-translate-y-1 hover:border-gold/60">
+            <svg class="h-8 w-8 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
+            <h3 class="mt-4 font-display text-xl font-semibold">Programming</h3>
+            <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">Python</li>
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">HTML</li>
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">C#</li>
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">Lua</li>
+            </ul>
+          </article>
+
+          <!-- Database -->
+          <article class="rounded-2xl border border-ivory/10 bg-charcoal p-6 transition hover:-translate-y-1 hover:border-gold/60">
+            <svg class="h-8 w-8 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+            <h3 class="mt-4 font-display text-xl font-semibold">Database &amp; Server</h3>
+            <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">MySQL</li>
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">XAMPP</li>
+            </ul>
+          </article>
+
+          <!-- Design -->
+          <article class="rounded-2xl border border-ivory/10 bg-charcoal p-6 transition hover:-translate-y-1 hover:border-gold/60">
+            <svg class="h-8 w-8 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4zM14 7l3 3"/></svg>
+            <h3 class="mt-4 font-display text-xl font-semibold">Design</h3>
+            <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">Figma</li>
+            </ul>
+          </article>
+
+          <!-- Dev tools -->
+          <article class="rounded-2xl border border-ivory/10 bg-charcoal p-6 transition hover:-translate-y-1 hover:border-gold/60">
+            <svg class="h-8 w-8 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+            <h3 class="mt-4 font-display text-xl font-semibold">Dev Tools</h3>
+            <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">VS Code</li>
+              <li class="rounded-full border border-gold/40 px-3 py-1 text-gold">GitHub</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================= 5. PROJECTS ======================= -->
+    <!-- data-dakpankaboi is required by our instructions: it names the AI tool that generated this code. -->
+    <section id="projects" data-dakpankaboi="Claude" class="bg-ivory py-16 text-ink sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">My work</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Projects</h2>
+        <p class="mt-3 max-w-xl text-ink/70">Three school projects I worked on. Each card shows what the project is, my role, and the tools I used.</p>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- ===== Project 1: PT-1 Final Project ===== -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-ink/10 transition hover:-translate-y-1.5 hover:shadow-xl">
+            <!-- Icon instead of a screenshot -->
+            <div class="flex h-44 items-center justify-center bg-ink text-gold" role="img" aria-label="Clipboard with a check mark icon">
+              <svg class="press h-20 w-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4a1 1 0 011-1h4a1 1 0 011 1v1M9 13l2 2 4-4"/></svg>
+            </div>
+            <div class="piano-keys piano-keys-sm" role="presentation"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-xs font-semibold uppercase tracking-widest text-bronze">Project 01</p>
+              <h3 class="mt-1 font-display text-2xl font-semibold">PT-1 Final Project</h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink/80">
+                My group&rsquo;s final project in PT-1.
+              </p>
+
+              <dl class="mt-5 space-y-4 text-sm">
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-widest text-bronze">My role</dt>
+                  <dd class="mt-1 font-medium">Project Manager</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- ===== Project 2: Clinic Appointment Management System ===== -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-ink/10 transition hover:-translate-y-1.5 hover:shadow-xl">
+            <div class="flex h-44 items-center justify-center bg-ink text-gold" role="img" aria-label="Database icon">
+              <svg class="press h-20 w-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+            </div>
+            <div class="piano-keys piano-keys-sm" role="presentation"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-xs font-semibold uppercase tracking-widest text-bronze">Project 02</p>
+              <h3 class="mt-1 font-display text-2xl font-semibold">Clinic Appointment Management System</h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink/80">
+                A database project for CC5, my final project in that class. It is made to manage clinic appointments.
+              </p>
+
+              <dl class="mt-5 space-y-4 text-sm">
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-widest text-bronze">My role</dt>
+                  <dd class="mt-1 font-medium">Team member. I contributed to the project using my laptop.</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-widest text-bronze">Tools used</dt>
+                  <dd class="mt-1 flex flex-wrap gap-2">
+                    <span class="rounded-full bg-ink px-3 py-1 text-xs text-gold">MySQL</span>
+                    <span class="rounded-full bg-ink px-3 py-1 text-xs text-gold">XAMPP</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- ===== Project 3: CC4 Group Activity ===== -->
+          <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-ink/10 transition hover:-translate-y-1.5 hover:shadow-xl md:col-span-2 lg:col-span-1">
+            <div class="flex h-44 items-center justify-center bg-ink text-gold" role="img" aria-label="Speech bubbles icon">
+              <svg class="press h-20 w-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>
+            </div>
+            <div class="piano-keys piano-keys-sm" role="presentation"></div>
+
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-xs font-semibold uppercase tracking-widest text-bronze">Project 03</p>
+              <h3 class="mt-1 font-display text-2xl font-semibold">CC4 Group Activity</h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink/80">
+                A group activity for CC4.
+              </p>
+
+              <dl class="mt-5 space-y-4 text-sm">
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-widest text-bronze">My role</dt>
+                  <dd class="mt-1 font-medium">Team member. I gave suggestions and took part in the group discussions.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================= 6. CONTACT ======================= -->
+    <section id="contact" class="bg-ink py-16 sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Let&rsquo;s talk</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Contact</h2>
+        <p class="mx-auto mt-4 max-w-md text-ivory/70">
+          Thanks for stopping by. If you want to talk about games, piano, or tech, send me an email.
+        </p>
+
+        <a href="mailto:ethangavriel.loja@filamer.edu.ph"
+           class="mt-8 inline-flex max-w-full items-center gap-3 rounded-2xl border border-gold/50 px-5 py-4 text-gold transition hover:-translate-y-0.5 hover:bg-gold hover:text-ink sm:px-8">
+          <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span class="break-all text-left text-base font-medium sm:text-lg">ethangavriel.loja@filamer.edu.ph</span>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ======================= 7. EXHIBIT VISIT (must stay last) ======================= -->
+    <section id="exhibit" class="bg-ivory py-16 text-ink sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">ITE 1 &middot; December 7, 2026</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold sm:text-4xl">Exhibit Visit</h2>
+        <p class="mt-3 max-w-xl text-ink/70">I visited the 3rd year final projects exhibit. Here is how it went.</p>
+
+        <!--
+          HOW TO REPLACE THE PHOTOS:
+          Put your real photos in the images folder and use the same names:
+          images/exhibit1.jpg, images/exhibit2.jpg, images/exhibit3.jpg
+          At least ONE photo must clearly show your face at the exhibit.
+          Then update the alt text and caption below so they match your photo.
+        -->
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-ink/10 transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="images/exhibit1.jpg" alt="Placeholder for my photo at the ITE 1 Exhibit Visit" class="aspect-[4/3] w-full object-cover" width="900" height="675" loading="lazy" />
+            <figcaption class="p-4 text-sm font-medium">Me at the ITE 1 Exhibit Visit</figcaption>
+          </figure>
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-ink/10 transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="images/exhibit2.jpg" alt="Placeholder for a photo of the Pokémon hand-sign battle project" class="aspect-[4/3] w-full object-cover" width="900" height="675" loading="lazy" />
+            <figcaption class="p-4 text-sm font-medium">The Pok&eacute;mon hand-sign battle project</figcaption>
+          </figure>
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-ink/10 transition hover:-translate-y-1 hover:shadow-xl sm:col-span-2 lg:col-span-1">
+            <img src="images/exhibit3.jpg" alt="Placeholder for a photo of the 3rd year projects in the lab" class="aspect-[4/3] w-full object-cover" width="900" height="675" loading="lazy" />
+            <figcaption class="p-4 text-sm font-medium">Checking out the 3rd year projects</figcaption>
+          </figure>
+        </div>
+
+        <!-- My story: 6 sentences -->
+        <div class="mt-10 rounded-2xl border-l-4 border-gold bg-white p-6 shadow-md sm:p-8">
+          <h3 class="font-display text-2xl font-semibold">My story</h3>
+          <p class="mt-4 text-base leading-relaxed text-ink/80 sm:text-lg">
+            I visited the 3rd year exhibit on December 7.
+            The project I enjoyed the most was the one where you battle Pok&eacute;mon.
+            I liked it because it felt unique.
+            You choose your moves using hand signs.
+            I learned that everyone applies motions, hand gestures, and hand signs differently in their games.
+            When I reach third year, I&rsquo;d like to build a game that uses the same concept.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer>
+    <div class="piano-keys" role="presentation"></div>
+    <div class="bg-ink px-4 py-6 text-center text-xs text-ivory/50 sm:px-6">
+      &copy; 2026 Ethan Gavriel Loja &middot; ITE 1 Final Project &middot; Built with HTML and Tailwind CSS
+    </div>
+  </footer>
+
+  <!-- Tiny script: closes the mobile menu after you tap a link -->
+  <script>
+    document.querySelectorAll('#mobile-menu a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        document.getElementById('menu').removeAttribute('open');
+      });
+    });
+  </script>
+</body>
+</html>

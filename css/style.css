@@ -1,0 +1,100 @@
+/* ==========================================================
+   css/style.css
+   Tailwind does most of the styling (see index.html).
+   This file only has the things Tailwind can't do easily:
+   smooth scrolling, the piano-key pattern, and small animations.
+   ========================================================== */
+
+/* ---------- Smooth scrolling + sticky header offset ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* When a nav link jumps to a section, stop a little below the sticky header */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Safety net: never allow sideways scrolling */
+body {
+  overflow-x: clip;
+}
+
+/* ---------- Mobile menu: hide the default arrow on <summary> ---------- */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- Piano keys (one octave = 7 white keys, repeated) ----------
+   The pattern is a tiny SVG drawn as a background image.
+   Colors: ivory #f6f1e6 and ink #0d0d0f. */
+.piano-keys {
+  height: 3.5rem;
+  background-color: #f6f1e6;
+  background-repeat: repeat-x;
+  background-size: 308px 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='308' height='56' viewBox='0 0 308 56' preserveAspectRatio='none'%3E%3Crect width='308' height='56' fill='%23f6f1e6'/%3E%3Cpath d='M0 0V56M44 0V56M88 0V56M132 0V56M176 0V56M220 0V56M264 0V56' stroke='%230d0d0f' stroke-width='1.5'/%3E%3Cpath fill='%230d0d0f' d='M31 0h26v34H31zM75 0h26v34H75zM163 0h26v34H163zM207 0h26v34H207zM251 0h26v34H251z'/%3E%3C/svg%3E");
+}
+
+/* A thinner version used inside the project cards */
+.piano-keys-sm {
+  height: 1.75rem;
+  background-size: 154px 100%;
+}
+
+/* ---------- Photo frame: a rounded "arch" shape ---------- */
+.arch {
+  border-radius: 50% 50% 1.5rem 1.5rem / 40% 40% 1.5rem 1.5rem;
+}
+
+/* ---------- Soft gold glow behind the hero ---------- */
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(201, 169, 97, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(201, 169, 97, 0.10), transparent 70%);
+}
+
+/* ---------- Small fade-up animation on page load ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+}
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+
+/* ---------- A gentle "key press" on hover for the project icons ---------- */
+.press {
+  transition: transform 0.25s ease;
+}
+.group:hover .press {
+  transform: translateY(3px) scale(1.04);
+}
+
+/* ---------- Respect people who turn animations off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-up {
+    animation: none;
+    opacity: 1;
+  }
+  .press,
+  .group:hover .press {
+    transition: none;
+    transform: none;
+  }
+}
